@@ -2,7 +2,7 @@ import axios from 'axios';
 
 // One shared axios instance. withCredentials sends the HTTP-only auth cookie.
 const client = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || '/api',
+  baseURL: '/api',
   withCredentials: true
 });
 
