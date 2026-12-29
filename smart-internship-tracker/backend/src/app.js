@@ -13,7 +13,10 @@ if (env.trustProxy) app.set('trust proxy', env.trustProxy);
 
 app.use(helmet());
 // credentials:true lets the browser send the HTTP-only cookie; origin must be explicit (not *).
-app.use(cors({ origin: env.CLIENT_URL, credentials: true }));
+app.use(cors({
+  origin: 'https://sit-bhls.vercel.app',
+  credentials: true
+}));
 app.use(express.json({ limit: '100kb' }));
 app.use(cookieParser());
 
