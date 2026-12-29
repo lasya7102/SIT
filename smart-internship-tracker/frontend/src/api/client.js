@@ -1,7 +1,10 @@
 import axios from 'axios';
 
 // One shared axios instance. withCredentials sends the HTTP-only auth cookie.
-const client = axios.create({ baseURL: '/api', withCredentials: true });
+const client = axios.create({
+  baseURL: import.meta.env.VITE_API_URL || '/api',
+  withCredentials: true
+});
 
 // Turn any failure into an Error whose message is safe to show to the user.
 client.interceptors.response.use(
